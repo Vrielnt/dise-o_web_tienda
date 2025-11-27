@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulación de Creación de Respaldo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+        button:hover {
+            background-color: #555;
+        }
+        .info {
+            margin: 15px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Simulación de Respaldo de Datos</h1>
+    <div class="container">
+        <p class="info">
+            Esta herramienta genera un respaldo de los datos actuales en formato JSON. Haz clic en el botón para descargar un archivo que contiene toda la información.
+        </p>
+        <button id="backupButton">Generar Respaldo</button>
+    </div>
+
+    <script>
+        // Datos simulados del sistema
+        const data = {
+            users: [
+                { id: 1, name: "Juan Pérez", email: "juan@example.com" },
+                { id: 2, name: "María López", email: "maria@example.com" },
+                { id: 3, name: "Carlos García", email: "carlos@example.com" }
+            ],
+            inventory: [
+                { id: 101, name: "Guitarra Eléctrica", stock: 10 },
+                { id: 102, name: "Amplificador", stock: 5 },
+                { id: 103, name: "Cuerdas de Guitarra", stock: 20 }
+            ],
+            orders: [
+                { id: 1001, userId: 1, productId: 101, quantity: 1 },
+                { id: 1002, userId: 2, productId: 102, quantity: 1 },
+                { id: 1003, userId: 3, productId: 103, quantity: 2 }
+            ]
+        };
+
+        // Función para generar el respaldo
+        function generateBackup() {
+            // Convertir datos en formato JSON
+            const jsonData = JSON.stringify(data, null, 4);
+
+            // Crear un archivo Blob para descargar
+            const blob = new Blob([jsonData], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+
+            // Crear un enlace de descarga
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "respaldo.json"; // Nombre del archivo
+            a.click();
+
+            // Liberar la memoria
+            URL.revokeObjectURL(url);
+        }
+
+        // Evento para generar el respaldo al hacer clic en el botón
+        document.getElementById("backupButton").addEventListener("click", generateBackup);
+    </script>
+</body>
+</html>

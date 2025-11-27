@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Proveedores y Stock</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #333;
+            color: white;
+        }
+        form {
+            background-color: #fff;
+            padding: 20px;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+<body>
+    <h1>Gestión de Proveedores</h1>
+
+    <form id="supplierForm">
+        <h2>Agregar Proveedor</h2>
+        <label for="name">Nombre del Proveedor</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="phone">Teléfono</label>
+        <input type="text" id="phone" name="phone" required>
+
+        <label for="email">Correo Electrónico</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="products">Productos Suministrados (separados por comas)</label>
+        <input type="text" id="products" name="products" required>
+
+        <button type="submit">Agregar Proveedor</button>
+    </form>
+
+    <form id="stockForm">
+        <h2>Actualizar Stock</h2>
+        <label for="supplier_id">ID del Proveedor</label>
+        <input type="text" id="supplier_id" name="supplier_id" required>
+
+        <label for="product_name">Nombre del Producto</label>
+        <input type="text" id="product_name" name="product_name" required>
+
+        <label for="new_stock">Nuevo Stock</label>
+        <input type="number" id="new_stock" name="new_stock" required>
+
+        <button type="submit">Actualizar Stock</button>
+    </form>
+
+    <script>
+        // Agregar Proveedor
+        document.getElementById("supplierForm").addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const data = {
+                supplier_id: Date.now().toString(), // Generar un ID único
+                name: document.getElementById("name").value,
+                contact_info: {
+                    phone: document.getElementById("phone").value,
+                    email: document.getElementById("email").value
+                },
+                products_supplied: document.getElementById("products").value.split(",").map(product => ({
+                    product_name: product.trim(),
+                    stock: 0 // Iniciar el stock en 0
+                }))
+            };
+
+            try {
+                const response = await fetch("http://localhost:3000/suppliers", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) alert("Proveedor agregado exitosamente.");
+                else alert("Error al agregar el proveedor.");
+            } catch (error) {
+                console.error("Error:", error);
+                alert("Hubo un problema con la conexión.");
+            }
+        });
+
+        // Actualizar Stock
+        document.getElementById("stockForm").addEventListener("submit", async (event) => {
+            event.preventDefault();
+
+            const data = {
+                product_name: document.getElementById("product_name").value,
+                new_stock: parseInt(document.getElementById("new_stock").value)
+            };
+
+            try {
+                const response = await fetch(`http://localhost:3000/suppliers/${document.getElementById("supplier_id").value}/stock`, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) alert("Stock actualizado exitosamente.");
+                else alert("Error al actualizar el stock.");
+            } catch (error) {
+                console.error("Error:", error);
+                alert("Hubo un problema con la conexión.");
+            }
+        });
+    </script>
+</body>
+</html>

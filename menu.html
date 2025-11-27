@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú del Sistema</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .menu-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            text-align: center;
+        }
+        h1 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #333;
+        }
+        .menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .menu li {
+            margin: 10px 0;
+        }
+        .menu li a {
+            display: block;
+            padding: 10px 20px;
+            background-color: #333;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+        .menu li a:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="menu-container">
+        <h1>Menú del Sistema</h1>
+        <ul class="menu">
+            <li><a href="#inventario">Gestión de Inventario</a></li>
+            <li><a href="#proveedores">Gestión de Proveedores</a></li>
+            <li><a href="#usuarios">Gestión de Usuarios</a></li>
+            <li><a href="#tipos-producto">Gestión de Tipos de Producto</a></li>
+            <li><a href="#respaldos">Crear Respaldo</a></li>
+            <li><a href="#salir">Cerrar Sesión</a></li>
+        </ul>
+    </div>
+</body>
+</html>

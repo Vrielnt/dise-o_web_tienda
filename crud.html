@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Proveedores y Usuarios</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 20px;
+        }
+        h1, h2 {
+            text-align: center;
+        }
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #333;
+            color: white;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        form input {
+            padding: 8px;
+            margin-right: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            padding: 8px 12px;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+<body>
+    <h1>Gestión de Proveedores y Usuarios</h1>
+
+    <div class="container">
+        <h2>Gestión de Proveedores</h2>
+        <form id="addSupplierForm">
+            <input type="text" id="supplierName" placeholder="Nombre del proveedor" required>
+            <input type="text" id="supplierEmail" placeholder="Correo del proveedor" required>
+            <button type="submit">Agregar Proveedor</button>
+        </form>
+        <table id="supplierTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Contenido dinámico de proveedores -->
+            </tbody>
+        </table>
+    </div>
+
+    <div class="container">
+        <h2>Gestión de Usuarios</h2>
+        <form id="addUserForm">
+            <input type="text" id="userName" placeholder="Nombre del usuario" required>
+            <input type="email" id="userEmail" placeholder="Correo del usuario" required>
+            <select id="userRole">
+                <option value="customer">Customer</option>
+                <option value="admin">Admin</option>
+            </select>
+            <button type="submit">Agregar Usuario</button>
+        </form>
+        <table id="userTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Rol</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Contenido dinámico de usuarios -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Datos simulados
+        let suppliers = [];
+        let users = [];
+
+        // Renderizar proveedores
+        function renderSuppliers() {
+            const supplierTable = document.querySelector("#supplierTable tbody");
+            supplierTable.innerHTML = "";
+            suppliers.forEach((supplier, index) => {
+                const row = `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${supplier.name}</td>
+                        <td>${supplier.email}</td>
+                        <td>
+                            <button onclick="deleteSupplier(${index})">Eliminar</button>
+                        </td>
+                    </tr>
+                `;
+                supplierTable.innerHTML += row;
+            });
+        }
+
+        // Renderizar usuarios
+        function renderUsers() {
+            const userTable = document.querySelector("#userTable tbody");
+            userTable.innerHTML = "";
+            users.forEach((user, index) => {
+                const row = `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${user.name}</td>
+                        <td>${user.email}</td>
+                        <td>${user.role}</td>
+                        <td>
+                            <button onclick="deleteUser(${index})">Eliminar</button>
+                        </td>
+                    </tr>
+                `;
+                userTable.innerHTML += row;
+            });
+        }
+
+        // Agregar proveedor
+        document.getElementById("addSupplierForm").addEventListener("submit", (event) => {
+            event.preventDefault();
+            const name = document.getElementById("supplierName").value;
+            const email = document.getElementById("supplierEmail").value;
+
+            suppliers.push({ name, email });
+            renderSuppliers();
+            document.getElementById("addSupplierForm").reset();
+        });
+
+        // Agregar usuario
+        document.getElementById("addUserForm").addEventListener("submit", (event) => {
+            event.preventDefault();
+            const name = document.getElementById("userName").value;
+            const email = document.getElementById("userEmail").value;
+            const role = document.getElementById("userRole").value;
+
+            users.push({ name, email, role });
+            renderUsers();
+            document.getElementById("addUserForm").reset();
+        });
+
+        // Eliminar proveedor
+        function deleteSupplier(index) {
+            suppliers.splice(index, 1);
+            renderSuppliers();
+        }
+
+        // Eliminar usuario
+        function deleteUser(index) {
+            users.splice(index, 1);
+            renderUsers();
+        }
+
+        // Renderizar tablas iniciales
+        renderSuppliers();
+        renderUsers();
+    </script>
+</body>
+</html>

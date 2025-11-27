@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulación de Filtros e Índices</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .container {
+            margin: 20px auto;
+            max-width: 800px;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #333;
+            color: white;
+        }
+        form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        form input, form select, form button {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #333;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+<body>
+    <h1>Simulación de Filtros e Índices</h1>
+    <div class="container">
+        <h2>Filtro de Usuarios</h2>
+        <form id="userFilterForm">
+            <input type="text" id="userName" placeholder="Nombre del usuario">
+            <select id="userRole">
+                <option value="">Rol (Todos)</option>
+                <option value="admin">Admin</option>
+                <option value="customer">Customer</option>
+            </select>
+            <button type="submit">Filtrar Usuarios</button>
+        </form>
+        <table id="userTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Email</th>
+                    <th>Rol</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Contenido dinámico de usuarios -->
+            </tbody>
+        </table>
+    </div>
+
+    <div class="container">
+        <h2>Filtro de Proveedores</h2>
+        <form id="supplierFilterForm">
+            <input type="text" id="supplierName" placeholder="Nombre del proveedor">
+            <input type="text" id="productSupplied" placeholder="Producto suministrado">
+            <button type="submit">Filtrar Proveedores</button>
+        </form>
+        <table id="supplierTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Productos Suministrados</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Contenido dinámico de proveedores -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Datos simulados de usuarios
+        const users = [
+            { id: "1", name: "Juan Pérez", email: "juan@example.com", role: "customer" },
+            { id: "2", name: "María López", email: "maria@example.com", role: "admin" },
+            { id: "3", name: "Carlos García", email: "carlos@example.com", role: "customer" },
+            { id: "4", name: "Ana Ramírez", email: "ana@example.com", role: "customer" },
+            { id: "5", name: "Luis Torres", email: "luis@example.com", role: "customer" },
+            { id: "6", name: "Diana Castillo", email: "diana@example.com", role: "admin" },
+            { id: "7", name: "Miguel Hernández", email: "miguel@example.com", role: "customer" }
+        ];
+
+        // Datos simulados de proveedores
+        const suppliers = [
+            { id: "1", name: "Metal Distribución MX", email: "supplier1@example.com", products: ["Vinyl", "CD"] },
+            { id: "2", name: "Grunge Global", email: "supplier2@example.com", products: ["Cassette", "Vinyl"] },
+            { id: "3", name: "Extreme Vinyl Co.", email: "extremevinyl@example.com", products: ["Vinyl"] },
+            { id: "4", name: "Cassette Classics Ltd.", email: "cassettes@example.com", products: ["Cassette"] },
+            { id: "5", name: "Rock Wholesale Inc.", email: "rockwholesale@example.com", products: ["Posters", "Merchandise"] },
+            { id: "6", name: "Symphonic Sounds", email: "symphonic@example.com", products: ["Blu-ray Audio"] }
+        ];
+
+        // Renderizar usuarios
+        function renderUsers(filteredUsers = users) {
+            const userTable = document.querySelector("#userTable tbody");
+            userTable.innerHTML = "";
+            filteredUsers.forEach(user => {
+                const row = `<tr>
+                    <td>${user.id}</td>
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td>${user.role}</td>
+                </tr>`;
+                userTable.innerHTML += row;
+            });
+        }
+
+        // Filtrar usuarios
+        document.getElementById("userFilterForm").addEventListener("submit", (event) => {
+            event.preventDefault();
+            const name = document.getElementById("userName").value.toLowerCase();
+            const role = document.getElementById("userRole").value;
+
+            const filteredUsers = users.filter(user =>
+                (!name || user.name.toLowerCase().includes(name)) &&
+                (!role || user.role === role)
+            );
+
+            renderUsers(filteredUsers);
+        });
+
+        // Renderizar proveedores
+        function renderSuppliers(filteredSuppliers = suppliers) {
+            const supplierTable = document.querySelector("#supplierTable tbody");
+            supplierTable.innerHTML = "";
+            filteredSuppliers.forEach(supplier => {
+                const row = `<tr>
+                    <td>${supplier.id}</td>
+                    <td>${supplier.name}</td>
+                    <td>${supplier.email}</td>
+                    <td>${supplier.products.join(", ")}</td>
+                </tr>`;
+                supplierTable.innerHTML += row;
+            });
+        }
+
+        // Filtrar proveedores
+        document.getElementById("supplierFilterForm").addEventListener("submit", (event) => {
+            event.preventDefault();
+            const name = document.getElementById("supplierName").value.toLowerCase();
+            const product = document.getElementById("productSupplied").value.toLowerCase();
+
+            const filteredSuppliers = suppliers.filter(supplier =>
+                (!name || supplier.name.toLowerCase().includes(name)) &&
+                (!product || supplier.products.some(p => p.toLowerCase().includes(product)))
+            );
+
+            renderSuppliers(filteredSuppliers);
+        });
+
+        // Renderizar tablas iniciales
+        renderUsers();
+        renderSuppliers();
+    </script>
+</body>
+</html>

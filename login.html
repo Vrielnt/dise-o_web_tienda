@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulación de Login y Registro</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #fff;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            width: 300px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        input {
+            padding: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #555;
+        }
+        .switch {
+            text-align: center;
+            margin-top: 10px;
+        }
+        .switch a {
+            color: #007BFF;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .switch a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="loginContainer">
+        <h2>Iniciar Sesión</h2>
+        <form id="loginForm">
+            <label for="loginEmail">Correo Electrónico</label>
+            <input type="email" id="loginEmail" required>
+
+            <label for="loginPassword">Contraseña</label>
+            <input type="password" id="loginPassword" required>
+
+            <button type="submit">Ingresar</button>
+        </form>
+        <div class="switch">
+            <p>¿No tienes cuenta? <a id="goToRegister">Regístrate aquí</a></p>
+        </div>
+    </div>
+
+    <div class="container" id="registerContainer" style="display: none;">
+        <h2>Crear Cuenta</h2>
+        <form id="registerForm">
+            <label for="registerEmail">Correo Electrónico</label>
+            <input type="email" id="registerEmail" required>
+
+            <label for="registerPassword">Contraseña</label>
+            <input type="password" id="registerPassword" required>
+
+            <button type="submit">Registrar</button>
+        </form>
+        <div class="switch">
+            <p>¿Ya tienes cuenta? <a id="goToLogin">Inicia sesión aquí</a></p>
+        </div>
+    </div>
+
+    <script>
+        // Referencias a los elementos de la interfaz
+        const loginContainer = document.getElementById("loginContainer");
+        const registerContainer = document.getElementById("registerContainer");
+        const goToRegister = document.getElementById("goToRegister");
+        const goToLogin = document.getElementById("goToLogin");
+        const loginForm = document.getElementById("loginForm");
+        const registerForm = document.getElementById("registerForm");
+
+        // Mostrar el formulario de registro
+        goToRegister.addEventListener("click", () => {
+            loginContainer.style.display = "none";
+            registerContainer.style.display = "block";
+        });
+
+        // Mostrar el formulario de login
+        goToLogin.addEventListener("click", () => {
+            registerContainer.style.display = "none";
+            loginContainer.style.display = "block";
+        });
+
+        // Función para registrar una nueva cuenta
+        registerForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const email = document.getElementById("registerEmail").value;
+            const password = document.getElementById("registerPassword").value;
+
+            // Comprobar si el usuario ya existe
+            if (localStorage.getItem(email)) {
+                alert("Este correo ya está registrado.");
+                return;
+            }
+
+            // Guardar la cuenta en localStorage
+            localStorage.setItem(email, password);
+            alert("Cuenta creada exitosamente.");
+            registerForm.reset();
+            registerContainer.style.display = "none";
+            loginContainer.style.display = "block";
+        });
+
+        // Función para iniciar sesión
+        loginForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const email = document.getElementById("loginEmail").value;
+            const password = document.getElementById("loginPassword").value;
+
+            // Comprobar si las credenciales son correctas
+            const storedPassword = localStorage.getItem(email);
+            if (storedPassword && storedPassword === password) {
+                alert("Inicio de sesión exitoso.");
+                loginForm.reset();
+            } else {
+                alert("Correo o contraseña incorrectos.");
+            }
+        });
+    </script>
+</body>
+</html>

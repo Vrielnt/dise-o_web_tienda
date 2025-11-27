@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulación de Filtros e Índices</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #333;
+            color: white;
+        }
+        form {
+            background-color: #fff;
+            padding: 20px;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+<body>
+    <h1>Simulación de Filtros e Índices</h1>
+
+    <!-- Formulario para realizar consultas con filtros -->
+    <form id="queryForm">
+        <h2>Consultar Productos</h2>
+        <label for="queryGenre">Género (indexado)</label>
+        <select id="queryGenre" name="queryGenre">
+            <option value="">Todos</option>
+            <option value="Black Metal">Black Metal</option>
+            <option value="Thrash Metal">Thrash Metal</option>
+            <option value="Grunge">Grunge</option>
+        </select>
+
+        <label for="queryType">Tipo (indexado)</label>
+        <input type="text" id="queryType" name="queryType" placeholder="Vinyl, CD, Cassette...">
+
+        <label for="queryName">Nombre del Producto</label>
+        <input type="text" id="queryName" name="queryName" placeholder="Introduce parte del nombre...">
+
+        <button type="submit">Buscar</button>
+    </form>
+
+    <!-- Tabla para mostrar productos -->
+    <table id="productTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Producto</th>
+                <th>Género</th>
+                <th>Tipo</th>
+                <th>Precio</th>
+                <th>Stock</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Las filas se llenarán dinámicamente -->
+        </tbody>
+    </table>
+
+    <script>
+        const productTable = document.querySelector("#productTable tbody");
+        const queryForm = document.getElementById("queryForm");
+
+        // Simulación de datos del inventario
+        let products = [
+            {
+                id: "1",
+                name: "Dark Throne - A Blaze in the Northern Sky",
+                genre: "Black Metal",
+                type: "Vinyl",
+                price: 25.99,
+                stock: 50
+            },
+            {
+                id: "2",
+                name: "Decalius - Hated ny life itself",
+                genre: "black Metal",
+                type: "CD",
+                price: 15.99,
+                stock: 100
+            },
+            {
+                id: "3",
+                name: "Nirvana - Nevermind",
+                genre: "cd",
+                type: "Cassette",
+                price: 10.99,
+                stock: 30
+            },
+            {
+                id: "4",
+                name: "Emperor - In the Nightside Eclipse",
+                genre: "Black Metal",
+                type: "CD",
+                price: 12.99,
+                stock: 20
+            }
+        ];
+
+        // Función para renderizar la tabla de productos
+        function renderTable(filteredProducts = products) {
+            productTable.innerHTML = ""; // Limpiar tabla
+            filteredProducts.forEach(product => {
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+                    <td>${product.id}</td>
+                    <td>${product.name}</td>
+                    <td>${product.genre}</td>
+                    <td>${product.type}</td>
+                    <td>$${product.price.toFixed(2)}</td>
+                    <td>${product.stock}</td>
+                `;
+                productTable.appendChild(row);
+            });
+        }
+
+        // Función para realizar consultas simulando filtros e índices
+        queryForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const genre = document.getElementById("queryGenre").value;
+            const type = document.getElementById("queryType").value.toLowerCase();
+            const name = document.getElementById("queryName").value.toLowerCase();
+
+            // Simulación de filtro con "índices"
+            const filteredProducts = products.filter(product => {
+                return (
+                    (!genre || product.genre === genre) &&
+                    (!type || product.type.toLowerCase().includes(type)) &&
+                    (!name || product.name.toLowerCase().includes(name))
+                );
+            });
+
+            // Renderizar resultados filtrados
+            renderTable(filteredProducts);
+        });
+
+        // Renderizar tabla inicial
+        renderTable();
+    </script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario de Música</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #333;
+            color: white;
+        }
+        form {
+            background-color: #fff;
+            padding: 20px;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        label {
+            display: block;
+            margin: 10px 0 5px;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #555;
+        }
+    </style>
+</head>
+<body>
+    <h1>Inventario de Música</h1>
+    
+    <table id="productTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Producto</th>
+                <th>Género</th>
+                <th>Tipo</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Las filas se llenarán dinámicamente -->
+        </tbody>
+    </table>
+
+    <form id="productForm">
+        <h2>Agregar/Actualizar Producto</h2>
+        <label for="productId">ID del Producto</label>
+        <input type="text" id="productId" name="productId">
+
+        <label for="name">Nombre del Producto</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="genre">Género</label>
+        <select id="genre" name="genre" required>
+            <option value="Black Metal">Black Metal</option>
+            <option value="Thrash Metal">Thrash Metal</option>
+            <option value="Grunge">Grunge</option>
+            <option value="Otros">Otros</option>
+        </select>
+
+        <label for="type">Tipo</label>
+        <input type="text" id="type" name="type" required>
+
+        <label for="price">Precio</label>
+        <input type="number" id="price" name="price" step="0.01" required>
+
+        <label for="stock">Stock</label>
+        <input type="number" id="stock" name="stock" required>
+
+        <button type="submit">Guardar Producto</button>
+    </form>
+
+    <script>
+        const productTable = document.querySelector("#productTable tbody");
+        const productForm = document.getElementById("productForm");
+
+        // Datos iniciales del inventario
+        let products = [
+            {
+                id: "1",
+                name: "Dark Throne - A Blaze in the Northern Sky",
+                genre: "Black Metal",
+                type: "Vinyl",
+                price: 25.99,
+                stock: 50
+            },
+            {
+                id: "2",
+                name: "Metallica - Master of Puppets",
+                genre: "Thrash Metal",
+                type: "CD",
+                price: 15.99,
+                stock: 100
+            },
+            {
+                id: "3",
+                name: "Nirvana - Nevermind",
+                genre: "Grunge",
+                type: "Cassette",
+                price: 10.99,
+                stock: 30
+            }
+        ];
+
+        // Función para renderizar la tabla de productos
+        function renderTable() {
+            productTable.innerHTML = ""; // Limpiar tabla
+            products.forEach(product => {
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+                    <td>${product.id}</td>
+                    <td>${product.name}</td>
+                    <td>${product.genre}</td>
+                    <td>${product.type}</td>
+                    <td>$${product.price.toFixed(2)}</td>
+                    <td>${product.stock}</td>
+                    <td>
+                        <button onclick="editProduct('${product.id}')">Editar</button>
+                        <button onclick="deleteProduct('${product.id}')">Eliminar</button>
+                    </td>
+                `;
+                productTable.appendChild(row);
+            });
+        }
+
+        // Función para agregar o actualizar un producto
+        productForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const id = document.getElementById("productId").value;
+            const name = document.getElementById("name").value;
+            const genre = document.getElementById("genre").value;
+            const type = document.getElementById("type").value;
+            const price = parseFloat(document.getElementById("price").value);
+            const stock = parseInt(document.getElementById("stock").value);
+
+            const existingProduct = products.find(product => product.id === id);
+
+            if (existingProduct) {
+                // Actualizar producto existente
+                existingProduct.name = name;
+                existingProduct.genre = genre;
+                existingProduct.type = type;
+                existingProduct.price = price;
+                existingProduct.stock = stock;
+                alert("Producto actualizado correctamente.");
+            } else {
+                // Agregar nuevo producto
+                const newProduct = { id: Date.now().toString(), name, genre, type, price, stock };
+                products.push(newProduct);
+                alert("Producto agregado correctamente.");
+            }
+
+            renderTable();
+            productForm.reset(); // Limpiar formulario
+        });
+
+        // Función para editar un producto
+        function editProduct(id) {
+            const product = products.find(product => product.id === id);
+            if (product) {
+                document.getElementById("productId").value = product.id;
+                document.getElementById("name").value = product.name;
+                document.getElementById("genre").value = product.genre;
+                document.getElementById("type").value = product.type;
+                document.getElementById("price").value = product.price;
+                document.getElementById("stock").value = product.stock;
+            }
+        }
+
+        // Función para eliminar un producto
+        function deleteProduct(id) {
+            products = products.filter(product => product.id !== id);
+            alert("Producto eliminado correctamente.");
+            renderTable();
+        }
+
+        // Renderizar tabla inicial
+        renderTable();
+    </script>
+</body>
+</html>
